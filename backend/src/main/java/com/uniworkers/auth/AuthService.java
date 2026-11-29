@@ -1,4 +1,4 @@
-package test.java.com.uniworkers.auth;
+package com.uniworkers.auth;
 
 import java.util.HashMap;
 import java.util.Map;

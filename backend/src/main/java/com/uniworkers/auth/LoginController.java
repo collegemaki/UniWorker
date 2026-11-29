@@ -1,4 +1,4 @@
-package test.java.com.uniworkers.auth;
+package com.uniworkers.auth;
 
 public class LoginController {
   private final AuthService authService;

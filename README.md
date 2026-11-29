@@ -67,7 +67,7 @@ After an order is completed, the client and the worker can rate and review each 
 |---|---|
 | Javascript | Front-end prototype (pages, styling, interactions) |
 | Java | Programming language / framework for the back end |
-| TBA | Database for users, services, orders, and reviews |
+| SQL | Database for users, services, orders, and reviews |
 | TBA | Authentication and school email verification |
 | TBA | Payment integration (GCash / Maya) |
 | Git and GitHub | Version control and collaboration |

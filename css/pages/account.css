@@ -1,0 +1,105 @@
+.account-screen {
+  min-height: 100%;
+  padding-top: 32px;
+}
+
+
+.account-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+
+.account-eyebrow {
+  margin: 0 0 4px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+
+.account-header h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+
+.account-header p:last-child {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+
+.account-primary,
+.account-secondary {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+
+.account-primary {
+  border: 0;
+  background: var(--red);
+  color: #fff;
+}
+
+
+.account-secondary {
+  margin-top: 10px;
+  border: 1px solid var(--red);
+  background: transparent;
+  color: var(--red);
+}
+
+
+.account-profile-form {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+
+.account-profile-form h3 {
+  margin: 0;
+}
+
+
+.account-profile-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.account-profile-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+
+.account-profile-form .account-primary {
+  margin-top: 4px;
+}
+
+
+.account-profile-note {
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--muted);
+}
