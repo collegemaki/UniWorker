@@ -4,10 +4,13 @@ import { TabBar } from "../components/TabBar.js";
 import { TopBar } from "../components/TopBar.js";
 import { ScreenRegistry } from "./ScreenRegistry.js";
 import { ThemeManager } from "../shared/ThemeManager.js";
-
+import { SearchBar } from "../components/SearchBar.js";
 export class App {
   constructor(root) {
     this.root = root;
+    this.searchBar = new SearchBar();
+    this.state = { tab: "home", category: "All", query: "" };
+    this.root.addEventListener("input", event => this.onInput(event));
     this.auth = new AuthService();
     this.theme = new ThemeManager();
     this.topBar = new TopBar();
@@ -20,23 +23,28 @@ export class App {
     this.draw();
   }
 
-  draw() {
-    const { tab, category } = this.state;
+    draw() {
+    const { tab, category, query } = this.state;
     const screen = this.screens.create(tab);
     const body = tab === "account"
       ? screen.render(this.auth.user)
-      : screen.render(category);
+      : screen.render(category, query);
     const currentScroll = this.root.querySelector(".main");
     const scrollTop = currentScroll && tab === "home" ? currentScroll.scrollTop : 0;
 
     this.root.innerHTML =
       this.topBar.render(this.theme.mode) +
-      (tab === "home" ? this.chips.render(category) : "") +
+      (tab === "home" ? this.searchBar.render(query) + this.chips.render(category) : "") +
       `<main class="main">${body}</main>` +
       this.tabBar.render(tab);
     this.root.querySelector(".main").scrollTop = scrollTop;
   }
-
+  onInput(event) {
+    if (!event.target.matches("[data-search]")) return;
+    this.state.query = event.target.value;
+    this.root.querySelector(".main").innerHTML =
+      this.screens.create("home").render(this.state.category, this.state.query);
+  }
   onSubmit(event) {
     if (!event.target.matches("[data-profile-form]")) return;
     event.preventDefault();
