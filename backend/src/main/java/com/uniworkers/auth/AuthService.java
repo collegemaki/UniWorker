@@ -1,4 +1,3 @@
-
 package com.uniworkers.auth;
 
 import java.util.HashMap;
@@ -44,6 +43,20 @@ public class AuthService {
         }
 
         return rolesByEmail.getOrDefault(normalizedEmail, "STUDENT");
+    }
+
+    public void register(String email) {
+        String normalizedEmail = normalizeEmail(email);
+
+        if (!normalizedEmail.matches("^[^@\\s]+@g\\.batstate-u\\.edu\\.ph$")) {
+            throw new IllegalArgumentException(
+                "Use your Batangas State University email ending in @g.batstate-u.edu.ph."
+            );
+        }
+        if (rolesByEmail.containsKey(normalizedEmail)) {
+            throw new IllegalArgumentException("This email is already registered.");
+        }
+        rolesByEmail.put(normalizedEmail, "STUDENT");
     }
 
     private String normalizeEmail(String email) {

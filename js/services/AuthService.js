@@ -17,6 +17,9 @@ export class AuthService {
     if (cleanEmail === "admin@school.edu") {
       throw new Error("That email is reserved for the administrator.");
     }
+    if (!/^[^@\s]+@g\.batstate-u\.edu\.ph$/.test(cleanEmail)) {
+      throw new Error("Use your Batangas State University email ending in @g.batstate-u.edu.ph.");
+    }
     if (password.length < 6) {
       throw new Error("Password must be at least 6 characters.");
     }
