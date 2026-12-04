@@ -1,0 +1,99 @@
+.dashboard-panel + .dashboard-panel,
+.dashboard-panel + .service-form,
+.service-form + .dashboard-panel {
+  margin-top: 14px;
+}
+
+.dashboard-panel .empty-state {
+  margin: 0;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.job-row {
+  align-items: flex-start;
+}
+
+.job-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 55%;
+}
+
+.job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 11px;
+}
+
+.status-COMPLETED { background: #e3f4ea; color: #26784a; }
+.status-CANCELLED { background: var(--line); color: var(--muted); }
+
+.mini {
+  padding: 6px 10px;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mini.alt {
+  background: transparent;
+  color: var(--red);
+}
+
+.service-form {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.service-form h3 { margin: 0; }
+
+.service-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.service-form input,
+.service-form select,
+.service-form textarea,
+.auth-dialog textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.auth-dialog textarea { resize: vertical; }
+
+.demo-note {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+}

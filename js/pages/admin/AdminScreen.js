@@ -1,5 +1,17 @@
+import { market } from "../../services/MarketService.js";
+import { esc } from "../../shared/escape.js";
+
 export class AdminScreen {
   render() {
+    const counts = market.counts();
+    const pending = market.pendingVerification();
+    const rows = pending.length
+      ? pending.map(service => `<div class="admin-row">
+          <span>${esc(service.workerName)}<small>${esc(service.title)}</small></span>
+          <button type="button" data-verify="${service.id}">Approve</button>
+        </div>`).join("")
+      : `<p class="empty-state">Everyone is verified.</p>`;
+
     return `
       <section class="admin-screen">
         <header class="admin-header">
@@ -7,14 +19,13 @@ export class AdminScreen {
           <h2>System overview</h2>
         </header>
         <div class="admin-stats">
-          <article><strong>248</strong><span>Students</span></article>
-          <article><strong>76</strong><span>Workers</span></article>
-          <article><strong>5</strong><span>Reports</span></article>
+          <article><strong>${counts.students}</strong><span>Students</span></article>
+          <article><strong>${counts.workers}</strong><span>Workers</span></article>
+          <article><strong>${counts.orders}</strong><span>Orders</span></article>
         </div>
         <div class="admin-panel">
           <h3>Pending verification</h3>
-          <div class="admin-row"><span>Maria Santos<small>Math tutor</small></span><button type="button" data-admin-action="approve">Approve</button></div>
-          <div class="admin-row"><span>Jarel Cruz<small>Graphic designer</small></span><button type="button" data-admin-action="approve">Approve</button></div>
+          ${rows}
         </div>
       </section>
     `;

@@ -1,13 +1,9 @@
 import { WorkerCard } from "../../components/WorkerCard.js";
-import { WORKERS } from "../../data/workers.js";
+import { market } from "../../services/MarketService.js";
 
 export class HomeScreen {
   render(category = "All", query = "") {
-    const term = query.trim().toLowerCase();
-    const workers = WORKERS.filter(worker =>
-      (category === "All" || worker.cat === category) &&
-      (!term || `${worker.name} ${worker.role} ${worker.cat}`.toLowerCase().includes(term))
-    );
+    const workers = market.browse(category, query);
 
     const list = workers.length
       ? workers.map(worker => new WorkerCard(worker).render()).join("")

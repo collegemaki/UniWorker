@@ -5,6 +5,7 @@ import { TopBar } from "../components/TopBar.js";
 import { ScreenRegistry } from "./ScreenRegistry.js";
 import { ThemeManager } from "../shared/ThemeManager.js";
 import { SearchBar } from "../components/SearchBar.js";
+import { MarketActions } from "./MarketActions.js";
 export class App {
   constructor(root) {
     this.root = root;
@@ -17,7 +18,7 @@ export class App {
     this.chips = new CategoryChips();
     this.tabBar = new TabBar();
     this.screens = new ScreenRegistry();
-    this.state = { tab: "home", category: "All" };
+        this.market = new MarketActions(this);
     this.root.addEventListener("click", event => this.onClick(event));
     this.root.addEventListener("submit", event => this.onSubmit(event));
     this.draw();
@@ -26,7 +27,7 @@ export class App {
     draw() {
     const { tab, category, query } = this.state;
     const screen = this.screens.create(tab);
-    const body = tab === "account"
+    const body = tab === "account" || tab === "dashboard"
       ? screen.render(this.auth.user)
       : screen.render(category, query);
     const currentScroll = this.root.querySelector(".main");
@@ -46,6 +47,7 @@ export class App {
       this.screens.create("home").render(this.state.category, this.state.query);
   }
   onSubmit(event) {
+        if (this.market.handleSubmit(event)) return;
     if (!event.target.matches("[data-profile-form]")) return;
     event.preventDefault();
     const form = new FormData(event.target);
@@ -73,6 +75,7 @@ export class App {
   onClick(event) {
     const button = event.target.closest("button");
     if (!button) return;
+        if (this.market.handleClick(button)) return;
 
     if (button.dataset.authOpen) {
       this.openAuthModal(button.dataset.authOpen);
