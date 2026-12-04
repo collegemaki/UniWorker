@@ -1,11 +1,10 @@
 package com.uniworkers.services;
 
+import com.uniworkers.common.BaseEntity;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 /** A service listing posted by a worker (maps to the "services" table). */
-public class Service {
-  private final long id;
+public class Service extends BaseEntity {
   private final String workerId;
   private String category;
   private String title;
@@ -15,11 +14,10 @@ public class Service {
   private ServiceStatus status;
   private double rating;
   private int reviewCount;
-  private final LocalDateTime createdAt;
 
   public Service(long id, String workerId, String category, String title,
       String description, BigDecimal price, String priceUnit) {
-    this.id = id;
+    super(id);
     this.workerId = workerId;
     this.category = category;
     this.title = title;
@@ -29,11 +27,6 @@ public class Service {
     this.status = ServiceStatus.ACTIVE;
     this.rating = 0;
     this.reviewCount = 0;
-    this.createdAt = LocalDateTime.now();
-  }
-
-  public long getId() {
-    return id;
   }
 
   public String getWorkerId() {
@@ -102,7 +95,8 @@ public class Service {
     this.reviewCount = reviewCount;
   }
 
-  public LocalDateTime getCreatedAt() {
-    return createdAt;
+  @Override
+  public String summary() {
+    return "Service #" + getId() + " - " + title + " - PHP " + price + " per " + priceUnit;
   }
 }

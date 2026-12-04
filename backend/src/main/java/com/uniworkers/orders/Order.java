@@ -1,10 +1,10 @@
 package com.uniworkers.orders;
 
+import com.uniworkers.common.BaseEntity;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-public class Order {
-  private final long id;
+public class Order extends BaseEntity {
   private final String clientId;
   private final long serviceId;
   private final String workerId;
@@ -13,13 +13,12 @@ public class Order {
   private final String notes;
   private final LocalDateTime preferredDate;
   private final PaymentMethod paymentMethod;
-  private final LocalDateTime createdAt;
   private LocalDateTime updatedAt;
 
   public Order(long id, String clientId, long serviceId, String workerId,
       BigDecimal price, String notes, LocalDateTime preferredDate,
       PaymentMethod paymentMethod) {
-    this.id = id;
+    super(id);
     this.clientId = clientId;
     this.serviceId = serviceId;
     this.workerId = workerId;
@@ -28,12 +27,7 @@ public class Order {
     this.preferredDate = preferredDate;
     this.paymentMethod = paymentMethod;
     this.status = OrderStatus.PENDING;
-    this.createdAt = LocalDateTime.now();
-    this.updatedAt = this.createdAt;
-  }
-
-  public long getId() {
-    return id;
+    this.updatedAt = getCreatedAt();
   }
 
   public String getClientId() {
@@ -74,11 +68,12 @@ public class Order {
     return paymentMethod;
   }
 
-  public LocalDateTime getCreatedAt() {
-    return createdAt;
-  }
-
   public LocalDateTime getUpdatedAt() {
     return updatedAt;
+  }
+
+  @Override
+  public String summary() {
+    return "Order #" + getId() + " - " + status + " - paid by " + paymentMethod;
   }
 }

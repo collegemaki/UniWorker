@@ -1,10 +1,9 @@
 package com.uniworkers.reviews;
 
-import java.time.LocalDateTime;
+import com.uniworkers.common.BaseEntity;
 
 /** A rating + comment left on a completed order (maps to the "reviews" table). */
-public class Review {
-  private final long id;
+public class Review extends BaseEntity {
   private final long orderId;
   private final long serviceId;
   private final String reviewerId;
@@ -12,11 +11,10 @@ public class Review {
   private final boolean fromClient;
   private final int rating;
   private final String comment;
-  private final LocalDateTime createdAt;
 
   public Review(long id, long orderId, long serviceId, String reviewerId,
       String revieweeId, boolean fromClient, int rating, String comment) {
-    this.id = id;
+    super(id);
     this.orderId = orderId;
     this.serviceId = serviceId;
     this.reviewerId = reviewerId;
@@ -24,11 +22,6 @@ public class Review {
     this.fromClient = fromClient;
     this.rating = rating;
     this.comment = comment;
-    this.createdAt = LocalDateTime.now();
-  }
-
-  public long getId() {
-    return id;
   }
 
   public long getOrderId() {
@@ -60,7 +53,9 @@ public class Review {
     return comment;
   }
 
-  public LocalDateTime getCreatedAt() {
-    return createdAt;
+  @Override
+  public String summary() {
+    return "Review #" + getId() + " - " + rating + "/5 from the "
+        + (fromClient ? "client" : "worker");
   }
 }
