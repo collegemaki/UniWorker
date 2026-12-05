@@ -65,6 +65,7 @@
 
 .toast {
   position: fixed;
+  z-index: 101;
   bottom: 90px;
   left: 50%;
   max-width: 90%;

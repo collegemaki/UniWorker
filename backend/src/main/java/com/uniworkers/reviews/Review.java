@@ -2,7 +2,6 @@ package com.uniworkers.reviews;
 
 import com.uniworkers.common.BaseEntity;
 
-/** A rating + comment left on a completed order (maps to the "reviews" table). */
 public class Review extends BaseEntity {
   private final long orderId;
   private final long serviceId;
