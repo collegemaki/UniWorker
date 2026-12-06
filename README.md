@@ -117,7 +117,6 @@ The home feed, category filters, theme switch, account, settings, dashboard, and
 - The Java backend stores data in memory and is not connected to the frontend or to SQL.
 - The school-email requirement described in the project goals is not enforced during frontend registration. The backend checks for @school.edu, but it is not connected to the frontend.
 - There is no automated test suite. The backend has a smoke test that is run manually.
-- 
 
 ## 12. Future Improvements
 - Connect the frontend to a completed Java backend and PostgreSQL database so accounts, profiles, services, and other application data persist securely.
@@ -138,6 +137,6 @@ The home feed, category filters, theme switch, account, settings, dashboard, and
 
 | Name | Contribution |
 |---|---|
-| Justin Reneir Maquiran | TBA |
-| Jeshreel Cuevas | TBA |
-| Tristan James Bonto | TBA |
+| Justin Reneir Maquiran | Led the team and wrote the project documentation, including the README and presentation materials. |
+| Jeshreel Cuevas | Designed the system, the screens, and the database schema. |
+| Tristan James Bonto | Programmed the Java backend and the frontend logic. |
