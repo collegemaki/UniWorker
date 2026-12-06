@@ -108,7 +108,7 @@ The home feed, category filters, theme switch, account, settings, dashboard, and
 - The current login is a frontend prototype using browser storage; it is not connected to PostgreSQL or secure enough for production. Do not reuse real passwords.
 
 ## 10. Sample Screenshots
-TBA
+![image alt](https://raw.githubusercontent.com/collegemaki/UniWorker/0b8839407a79399a988019cfb7769e1b4faae02b/Screenshots.png)
 
 ## 11. Known Limitations
 - The sample listings, along with their ratings and review counts, are demonstration data. Sample workers have no accounts, so their orders are moved forward with the Demo: next step button.
